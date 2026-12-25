@@ -43,6 +43,7 @@ solve:
 | **Outages** | A model that's overloaded or unreachable hands the reply to another, mid-reply if needed | Simulated 529s, 429s and dropped connections in the test suite |
 | **Knowing it works** | 53 code-graded questions on frozen data, an LLM judge for tone checked against human scores, recorded runs replayed in CI | CI fails if any tool output or grade changes |
 | **Memory past the context window** | BM25 with a recency boost over every past chat, on your own computer | Right chat first 94% of the time, MRR 0.969 against 0.875 for keywords |
+| **Getting better on its own** | Each reply's outcome is recorded from what the user did next; once a week the misses become proposed lessons, tested against every graded question and attack, and kept only after the user's Yes | Lessons that would weaken asking first or privacy are refused in code |
 | **Speed** | A prompt cached across a reply, and her 3D engine loaded only when she's on a call | 92 to 94% of each prompt from the cache |
 
 More detail:

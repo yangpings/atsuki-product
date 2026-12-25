@@ -142,6 +142,7 @@ only through the workspace, the workshop, research folders and the music modules
 | `notify.py`, `startup.py` | Desktop pop-ups; opening her when you log in |
 | `evals.py` | Accuracy test and grading, the prompt-injection cases, model comparison, the judge model and its agreement with your scores, the retrieval benchmark |
 | `route.py` | Auto: the kind of each message, a success record per kind and model, Thompson sampling, step-ups |
+| `improve.py` | Self-improvement: each reply's outcome, weekly lessons from the misses, tested and kept after your Yes |
 | `local.py` | Small talk on her local model through Ollama, and the checks that hand a reply back to Haiku |
 | `cassette.py` | Recording an eval's model answers and tool outputs, and replaying them in CI |
 | `mcp_server.py` | `atsuki mcp`: her calendar, to-do, reminder, email and memory tools for any MCP client |
@@ -314,6 +315,32 @@ prompt uncached costs no more than Sonnet reading it from the cache.
 **Why strip thinking blocks when a reply steps up?** They are signed by the model that
 wrote them, so a different model can't accept them. History between replies is plain
 text, so only the steps inside one reply are affected.
+
+## Learning from mistakes
+
+`improve.py` closes the loop that routing starts. Routing already learns which model each
+kind of message needs from your corrections; the self-improvement loop learns what to do
+differently. Each reply's outcome is recorded from what happened next (a correction, the
+same question again, a No, a failed tool, giving up). Once a week the misses go to Opus,
+which proposes short lessons and, at most, a stronger starting model for a kind.
+
+**Why lessons, not new rules in code or a new model?** Claude can't be fine-tuned on one
+user's chats, and code changes need a person. Lessons are text in the cached block of her
+instructions: cheap per reply, easy to show, easy to undo.
+
+**Why can't a lesson make her riskier?** Three locks. Lessons that would weaken asking
+first, privacy or safety are refused by a pattern in code before anything is tested. The
+proposal must pass every injection attack with the lessons in place. And you read each
+lesson before it's kept. The chats go to the proposer labelled as data, because a quoted
+email inside a chat could carry an instruction.
+
+**Why test against past misses too?** The graded questions show nothing got worse; only
+the misses asked again show something got better. A proposal must do both.
+
+**The local model** is the one model that can be retrained. Her small talk that nobody
+corrected becomes training data (mostly Claude's replies, so it's distillation), a LoRA on
+the 4-bit base trains on an 8 GB GPU, and the candidate replaces the old model only after
+`atsuki eval --models auto+local` passes with it.
 
 ## What would change for many users
 
