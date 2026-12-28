@@ -8,7 +8,7 @@ flowchart LR
 
     subgraph FRONT["Front ends"]
         WIN["Her window<br/>pywebview + WebView2, React"]
-        CALL["Video call<br/>three.js + VRM: face, gaze, lip-sync, nod"]
+        CALL["Video call<br/>her 2D layers on WebGL: faces, gaze, lip-sync, nod"]
         DESK["Her on your desktop<br/>see-through window"]
         TERM["Terminal chat"]
         PHONE["Phone<br/>home-screen web app, through Tailscale"]
@@ -104,11 +104,12 @@ only through the workspace, the workshop, research folders and the music modules
 | --- | --- |
 | `cli.py` | Commands, and the only place where the parts are wired together |
 | `session.py` | What every front end shares: commands, one reply at a time, the reminder and check-in watcher |
-| `webapp.py` | The chat app's local server: the page, the chat socket, the key and origin checks, the app's own actions (snooze, reminders, to-dos, facts), the Music tab's events, her 3D model's route, pictures of her, and her desktop self |
+| `webapp.py` | The chat app's local server: the page, the chat socket, the key and origin checks, the app's own actions (snooze, reminders, to-dos, facts), the Music tab's events, her 2D layers' route, pictures of her, and her desktop self |
 | `desktop.py` | Her window: the server on a background thread, the page in a native WebView2 window, the tray, one copy at a time, her see-through desktop window, and her overlay on a shared window (made truly see-through with DWM, kept on the window as it moves, turned around in its left half) |
 | `packaging/` | `build_exe.py` and the exe's launcher, which finds her home folder and shows errors in a message box |
 | `web/` | The chat app's UI (React + Vite), built into `atsuki/web_dist` |
-| `web/src/avatar3d.ts` | Her 3D self: loads the VRM, faces from her register, gaze, lip-sync from text (kana too), live captions, breathing, blinking, and the nod to the beat |
+| `web/src/avatar2d.ts` | Her 2D self, from the owner's layers bent on WebGL: faces from her register, gaze, lip-sync from her voice (or from text, kana too), live captions, breathing, blinking, hair physics, idle actions, the nod to the beat, and which part of her a click lands on |
+| `web/src/pokes.ts` | What she says when you click on her, by the part you touched, in her three languages; poke her too often and she turns cold, then stares |
 | `web/src/call.tsx` | The video call, her tile on other tabs, and her desktop self's page |
 | `web/src/games.tsx` | The Screen tab: the shared window, her overlay, Watch me, Do it for me, and Games with a Neuro mod |
 | `web/src/routes.tsx` | The Routes tab: the plan form, the choices, the map drawn in SVG (route, checkpoints, street names, and OpenStreetMap's streets and coast under it), and the directions |
@@ -133,7 +134,7 @@ only through the workspace, the workshop, research folders and the music modules
 | `weather.py` | Open-Meteo forecast for your area |
 | `basemap.py` | Streets, coastline and lakes around a route from OpenStreetMap, kept per area |
 | `play.py`, `screen.py` | The Screen tab, for the one window you share (a game, an app, a page): native capture (the game window alone, so her overlay isn't in it), input inside that window only with your own input told apart through low-level hooks, computer use |
-| `web/src/overlay.tsx` | Her on a shared window: her 3D self, her words beside her mouth (from her head bone), Help, Analyze, Watch and Do it, a line to type on, and the shape that decides which parts catch clicks |
+| `web/src/overlay.tsx` | Her on a shared window: her 2D self, her words beside her mouth, Help, Analyze, Watch and Do it, a line to type on, and the shape that decides which parts catch clicks |
 | `games.py` | The Neuro game API: games connect, register moves and ask for one; her turns use only the game's moves |
 | `connections.py` | The Accounts tab: each service's state, and Google and YouTube sign-in |
 | `travel.py` | Google Routes: up to three ways somewhere with their steps and map line (the Routes tab), and when to leave to arrive on time |
@@ -294,8 +295,8 @@ a few seconds of a loudness curve in memory, and sends the page two numbers. Gue
 noisy (double time, the off-beat), so a smoother holds one tempo and beat grid and moves it
 only when a new song keeps disagreeing.
 
-**Why one 3D canvas that moves?** The call, the sidebar tile and their switch would
-otherwise load the 28 MB model and a WebGL context twice. A canvas can move between
+**Why one canvas that moves?** The call, the sidebar tile and their switch would
+otherwise load her layers and a WebGL context twice. A canvas can move between
 elements without losing its context, so one engine follows you between tabs.
 
 **Why may the app save a PNG when her tools can't?** Her file tool takes text from the

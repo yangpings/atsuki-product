@@ -23,7 +23,7 @@ app itself is in a private beta, and its source is not public.
 | **Files and research** | Writes Word, PowerPoint, Excel, notebooks and code, each only after your Yes. Reviews code and papers in folders you share. |
 | **Screen and games** | Share one window and she watches and comments, talks to you from it, or does it for you. |
 | **Voice and languages** | Speaks and writes English, Japanese and Traditional Chinese, in her own voice. |
-| **Everywhere** | A desktop app, a phone app over your own private network, a 3D video call. |
+| **Everywhere** | A desktop app, a phone app over your own private network, a video call with her moving 2D self. |
 
 | | |
 | --- | --- |
@@ -44,7 +44,7 @@ solve:
 | **Knowing it works** | 53 code-graded questions on frozen data, an LLM judge for tone checked against human scores, recorded runs replayed in CI | CI fails if any tool output or grade changes |
 | **Memory past the context window** | BM25 with a recency boost over every past chat, on your own computer | Right chat first 94% of the time, MRR 0.969 against 0.875 for keywords |
 | **Getting better on its own** | Each reply's outcome is recorded from what the user did next; once a week the misses become proposed lessons, tested against every graded question and attack, and kept only after the user's Yes | Lessons that would weaken asking first or privacy are refused in code |
-| **Speed** | A prompt cached across a reply, and her 3D engine loaded only when she's on a call | 92 to 94% of each prompt from the cache |
+| **Speed** | A prompt cached across a reply | 92 to 94% of each prompt from the cache |
 
 More detail:
 
@@ -59,6 +59,6 @@ or try the tour above. Built by [Eric Yang](https://yangpings.github.io/).
 
 ## Rights
 
-© 2026 Eric Yang. All rights reserved. Atsuki's name, character, art, 3D model, voice and
+© 2026 Eric Yang. All rights reserved. Atsuki's name, character, art, voice and
 writing, and the text and pictures in this repository, may not be copied, reused or
 redistributed without written permission. See [LICENSE](LICENSE).
