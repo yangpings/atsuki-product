@@ -123,6 +123,11 @@ only through the workspace, the workshop, research folders and the music modules
 | `google_workspace.py` | Real accounts: Calendar, Gmail, Tasks, Drive |
 | `demo_workspace.py` | Made-up data for demos, tests and evals |
 | `workshop.py` | Her folder: the files she writes (Word, PowerPoint, Excel, notebooks, text and code), and the pictures of her the app saves; never outside the folder |
+| `notebook.py` | The Notebook: docs, sheets and slides (a kind on each page), notebooks, links, subpages, status, the Trash; kept out of prompts, recall and phone sync |
+| `notefiles.py` | Each page as a Markdown file in Documents\Atsuki Notes: writes changes out, takes in edits made in other apps, keeps both sides of a clash |
+| `notedb.py` | Databases inside the Notebook: a page's subpages as rows with properties, table and board views |
+| `notecomments.py` | Comment threads on highlighted text, her replies, and the edits she suggests, each accepted or rejected by you |
+| `notehelp.py` | Atsuki in the Notebook: answering a comment or writing for a page, reading only the doc, notebook or notebooks the request allows |
 | `research.py` | Read-only research folders: the folder guard, secret and data-file rules |
 | `store.py` | SQLite memory: facts, goals, reminders, timed history, preferences, usage, traces |
 | `music.py` | Where music plays (music files, YouTube in her window, media keys) and what's on |
@@ -281,6 +286,23 @@ While music plays, the page asks the server to listen; the beat listener sends a
 a beat's time every second, and the call nods on that grid until the music stops.
 
 ## More decisions
+
+**Why are notes files, with the database as an index?** People keep notes for years and
+open them in other apps. A Markdown file per page, in a folder per notebook, outlives the
+app, syncs with whatever syncs Documents, and can be edited anywhere. The SQLite index keeps
+what Markdown can't hold (status, links, the Trash, comments) in front matter and tables,
+and triggers mark each changed page so only those are written out. A file changed in both
+places at once keeps both versions instead of picking a winner. Sheets are one Markdown
+table, formulas as typed, and slides are split by `---` lines, so both read in any editor and
+convert straight to Excel (formulas kept, when they are safe ones) and PowerPoint.
+
+**Why may she read notes only when asked?** Notes are the most private thing in the app.
+Putting them in recall would make every chat a possible leak and a larger prompt. Instead each
+request from a doc names its reach (this doc, one notebook, or all), the pages go to Claude
+with that one request, and nothing of them is kept in memory, recall or usage records beyond
+token counts. Her edits arrive as suggestions, because a comment is a place to talk, not
+permission to change the page.
+
 
 **Why does her face come from the register, not from the model?** The voice module
 already drew how she would sound before the reply was written. Sending that word with the

@@ -1,10 +1,10 @@
 # Atsuki
 
 **A devoted assistant who runs your day and keeps you company: calendar, email, routes,
-music, files, even game night. She changes nothing until you say yes.**
+music, your notes and study sessions, even game night. She changes nothing until you say yes.**
 
 **[Take the tour](https://yangpings.github.io/atsuki/try/)** in your browser, with sample
-replies and a made-up day. **[Visit the site](https://yangpings.github.io/atsuki/)** for
+replies, a made-up day and a notebook to write in. **[Visit the site](https://yangpings.github.io/atsuki/)** for
 her voice in three languages and early access.
 
 ![Atsuki on a video call next to the chat](media/chat-call.jpg)
@@ -20,6 +20,8 @@ app itself is in a private beta, and its source is not public.
 | **Getting there** | Ask how to get somewhere and she opens Routes: up to three ways there on a map she draws, when to leave, and the steps. |
 | **Companion** | Remembers what you told her and asks how it went. Her voice and moods change from reply to reply. |
 | **Music** | YouTube Music inside her window, with your playlists, Up next and synced lyrics. |
+| **Notebook** | Pages, sheets and slides kept as plain files on your computer and grouped into notebooks, one class at a time. Tables, formulas, a deck you can present, and Save as Word, Excel or PowerPoint. Right-click highlighted words to comment or ask her: she answers in the thread and suggests an edit you accept or reject, reading only this page, this notebook or all notebooks, as you choose. |
+| **Study** | Focus sessions with a timer, assignments split into dated steps that spread out again when you fall behind, routines on the days you pick, and a diary of your last 7 days. |
 | **Files and research** | Writes Word, PowerPoint, Excel, notebooks and code, each only after your Yes. Reviews code and papers in folders you share. |
 | **Screen and games** | Share one window and she watches and comments, talks to you from it, or does it for you. |
 | **Voice and languages** | Speaks and writes English, Japanese and Traditional Chinese, in her own voice. |
@@ -29,6 +31,8 @@ app itself is in a private beta, and its source is not public.
 | --- | --- |
 | ![Routes](media/routes.jpg) | ![Her calendar](media/calendar-tile.jpg) |
 | ![Talking from a shared window](media/screen-overlay.jpg) | ![On a phone](media/phone-call.jpg) |
+
+![Atsuki Notebook: notebooks for Biology 101 and Literature, and a lecture doc with a table](media/notebook.jpg)
 
 ## How she's built
 
